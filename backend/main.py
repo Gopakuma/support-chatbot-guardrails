@@ -1,7 +1,9 @@
 from fastapi import FastAPI
 from backend.config import API_KEY
+from backend.routes import chat
 
 app = FastAPI(title="Support Chatbot")
+app.include_router(chat.router)
 
 
 @app.get("/health")
